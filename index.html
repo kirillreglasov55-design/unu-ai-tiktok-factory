@@ -1,0 +1,97 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UNU AI TikTok Factory</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#101522;color:#fff;font-family:Arial,sans-serif;padding:18px}
+header{padding:20px 0}
+h1{color:#8b9cff;margin:0;font-size:28px}
+.sub{color:#9ba7bd;font-size:13px}
+h2{font-size:19px;margin-top:25px}
+.stats,.agents{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.card{background:#1c2638;border:1px solid #34415a;border-radius:14px;padding:15px}
+.number{font-size:27px;font-weight:bold;margin-top:8px}
+.muted{color:#9ba7bd;font-size:13px}
+.agent{background:#1c2638;border-radius:12px;padding:14px;border:1px solid #34415a}
+.status{color:#fbbf24;font-size:12px;margin-top:8px}
+button{border:0;border-radius:9px;padding:12px;background:#6478ef;color:white;font-weight:bold;margin-top:10px}
+button:active{opacity:.7}
+.actions{display:flex;gap:8px;flex-wrap:wrap}
+.green{background:#168c62}
+.red{background:#b74352}
+#queue{margin-top:12px}
+footer{margin-top:35px;color:#8290a8;text-align:center;font-size:12px}
+</style>
+</head>
+<body>
+<header>
+<h1>UNU AI</h1>
+<div class="sub">TIKTOK FACTORY • CONTROL CENTER</div>
+<p>Твоя виртуальная медиакомпания</p>
+</header>
+
+<h2>Панель управления</h2>
+<div class="stats">
+<div class="card">ИИ-агенты<div class="number">8</div></div>
+<div class="card">Готовые видео<div class="number" id="videos">0</div></div>
+<div class="card">На проверке<div class="number" id="pending">1</div></div>
+<div class="card">LIVE<div class="number">OFF</div></div>
+</div>
+
+<h2>Команда UNU</h2>
+<div class="agents" id="agents"></div>
+
+<h2>Очередь публикаций</h2>
+<div class="card" id="queue">
+<b>Первый ролик UNU</b>
+<p class="muted">Тестовая публикация. Требуется проверка директора.</p>
+<div class="actions">
+<button class="green" onclick="approve()">Одобрить</button>
+<button class="red" onclick="reject()">Отклонить</button>
+</div>
+<p id="result" class="muted">Ожидает подтверждения</p>
+</div>
+
+<h2>Управление</h2>
+<div class="card">
+<p>Статус системы: <b style="color:#fbbf24">Прототип</b></p>
+<p class="muted">ИИ-интеграции пока не подключены.</p>
+<button onclick="alert('UNU готов к подключению первого ИИ-агента')">Проверить систему</button>
+</div>
+
+<footer>UNU AI FACTORY © 2026</footer>
+
+<script>
+const names=[
+["UNU CORE","Главный управляющий"],
+["UNU TREND","Поиск трендов"],
+["UNU SCRIPT","Создание сценариев"],
+["UNU VIDEO","Подготовка видео"],
+["UNU PUBLISH","Публикации"],
+["UNU ANALYTICS","Аналитика"],
+["UNU COMMUNITY","Комментарии"],
+["UNU LIVE HOST","Виртуальный ведущий"]
+];
+
+document.getElementById("agents").innerHTML=names.map(a=>
+`<div class="agent"><b>${a[0]}</b>
+<div class="muted">${a[1]}</div>
+<div class="status">● Ожидает подключения</div></div>`
+).join("");
+
+function approve(){
+document.getElementById("result").textContent="Одобрено директором. Видео ещё не опубликовано.";
+document.getElementById("pending").textContent="0";
+document.getElementById("videos").textContent="1";
+}
+function reject(){
+document.getElementById("result").textContent="Отклонено директором.";
+document.getElementById("pending").textContent="0";
+}
+</script>
+</body>
+</html>
